@@ -335,3 +335,11 @@
 .slideshow-viewport > * {
   pointer-events: auto;
 }
+
+/* No edge fade on video carousels: masking playing video renders unevenly
+   (it forces the video off its fast compositing path), so only still-image
+   carousels fade. */
+.slideshow-viewport:has(video) {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
