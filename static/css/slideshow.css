@@ -312,23 +312,24 @@
   aspect-ratio: 800 / 533;
 }
 
-/* Edge fade: the neighbours that peek in at either side dissolve into the page at
+/* Edge fade: the neighbours that peek in at either side soften toward the page at
    the outer edges, which says "this scrolls" without washing out the slides
    themselves (a mask, so it works on any background and in both themes). The fade
-   spans the outer 30% of each peek strip, so its width follows --slideshow-peek.
+   spans the outer 20% of each peek strip (its width follows --slideshow-peek) and
+   stops at 35% opacity, so a moving neighbour dims rather than vanishing.
    A mask clips to the border box, so the viewport carries extra block padding for
    the active slide's shadow and gives it back with negative margins: the layout is
    unchanged. The enlarged box must not swallow clicks on its neighbours, so only
    the track inside it takes pointer events. */
 .slideshow-viewport {
-  --slideshow-fade: calc((100% - var(--slideshow-slide-w)) * 0.15);
+  --slideshow-fade: calc((100% - var(--slideshow-slide-w)) * 0.1);
   padding-top: 36px;
   padding-bottom: 40px;
   margin-top: -26px;
   margin-bottom: -30px;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 var(--slideshow-fade), #000 calc(100% - var(--slideshow-fade)), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 var(--slideshow-fade), #000 calc(100% - var(--slideshow-fade)), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.35) 0, #000 var(--slideshow-fade), #000 calc(100% - var(--slideshow-fade)), rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.35) 0, #000 var(--slideshow-fade), #000 calc(100% - var(--slideshow-fade)), rgba(0, 0, 0, 0.35) 100%);
 }
 
 .slideshow-viewport > * {
