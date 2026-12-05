@@ -3,6 +3,7 @@
  * Full-screen PDF viewer modal with toolbar.
  * - Injected lazily on first open (no DOM cost on load)
  * - Intercepts a[href*=".pdf"] and a[href*="/pdf/"] clicks site-wide via event delegation
+ *   (except arXiv links, which open in the browser's own PDF viewer)
  * - Probes first page dimensions via pdf.js to auto-apply #view=Fit for
  *   landscape/poster documents; falls back to browser default for portrait
  * - Title read from link's title attribute, then innerText
@@ -289,6 +290,10 @@ document.body.addEventListener('click', function (e) {
 
   // Skip links inside the overlay itself (Download, Open in New Tab)
   if (link.closest('#pdfOverlay')) return;
+
+  // arXiv papers open in the browser's own PDF viewer in a new tab; the modal is
+  // kept for PDFs hosted on this site, such as posters.
+  if (link.hostname === 'arxiv.org' || link.hostname.endsWith('.arxiv.org')) return;
 
   // On mobile, iframe PDF rendering is not supported — let the browser handle it natively
   if (_isMobile()) return;
