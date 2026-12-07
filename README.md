@@ -76,6 +76,19 @@ terms along.
   chosen for their actual dark background; paper figures remain on light cards so their encoded
   colours and black text are preserved.
 
+## Spotlight mode
+
+- **`spotlight.js`.** The flashlight in the footer colophon (or the <kbd>F</kbd> key) turns the
+  page into a slideshow for presenting: everything dims except the section under the pointer.
+  Each `<section>` is one slide, and a section with several `<h3>` subsections (the method)
+  splits into one slide per subsection.
+- **Dimmed sections stop moving.** Their videos pause and stay paused even if a page script calls
+  `play()`, and carousels hold as if hovered; whatever spotlight paused resumes when its section
+  lights again or spotlight is turned off. Anything paused by the reader stays paused.
+- **Self-contained and idle until used.** One deferred file with its own styles; nothing is
+  measured or grouped until the first toggle, and the fades are skipped under
+  `prefers-reduced-motion`.
+
 ## Accessibility
 
 - Landmarks and a document-order heading outline with one `<h1>`.
@@ -108,6 +121,7 @@ terms along.
 │   │   ├── script.js             # BibTeX copy button
 │   │   ├── slideshow.js          # cyclic carousel and playback handling
 │   │   ├── theme-switcher.js     # persisted light/dark choice
+│   │   ├── spotlight.js          # presenting mode: dim all but the section under the pointer
 │   │   └── video_comparison.js   # packed four-way canvas viewer
 │   ├── webfonts/                 # subset icon fonts + Noto Sans
 │   ├── images/                   # figures, social card and favicons
