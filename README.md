@@ -57,6 +57,9 @@ terms along.
 - **Self-hosted, subset fonts.** Noto Sans is served from this repository. Font Awesome and
   Academicons contain only the glyphs present on the page; `tools/build-webfonts.sh` rebuilds and
   validates those subsets.
+- **Native results table.** Table II is an HTML table built from the paper's LaTeX by
+  `tools/build-results-table.py`; it follows the theme and scrolls inside its own box on phones, in
+  place of a 2915-px raster.
 - **Space reserved before decode.** Images, videos and canvases declare their source aspect ratio,
   so media arriving does not shift the surrounding page.
 - **`cache_bust.py`.** One version query covers local assets in HTML attributes, inline poster
@@ -132,7 +135,7 @@ terms along.
 │   ├── build-comparison-media.sh # pack masters and encode delivery media
 │   ├── build-icons.sh            # regenerate favicon/touch-icon assets
 │   ├── build-media.sh            # generic media encoder
-│   ├── build-results-table.sh    # rasterize Table II from a supplied paper PDF
+│   ├── build-results-table.py    # Table II as native HTML from the paper LaTeX
 │   ├── build-social-videos.py    # render social wipes and dataset montage
 │   └── build-webfonts.sh         # rebuild font subsets
 ├── cache_bust.py                 # stamp ?v= on every local asset
@@ -207,7 +210,7 @@ noted above.
 python3 cache_bust.py              # dry run: show version changes
 python3 cache_bust.py --apply      # update local-asset versions
 tools/build-comparison-media.sh    # rebuild packed and dataset delivery videos
-tools/build-results-table.sh PDF   # rebuild Table II from a supplied paper PDF
+tools/build-results-table.py SRC   # rebuild Table II from the unpacked arXiv source (--check to compare)
 tools/build-icons.sh               # rebuild raster icons from the SVG mark
 tools/build-webfonts.sh            # rebuild and validate font subsets
 ```

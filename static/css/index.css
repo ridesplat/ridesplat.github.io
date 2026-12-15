@@ -640,12 +640,53 @@ body {
   text-align: center;
 }
 
-.results-tables .result-table img {
-  display: block;
+/* Table II is a native HTML table built from the paper's LaTeX by tools/build-results-table.py: booktabs rules,
+   a rule under each dataset's heading, the oracle-corrected variant in italics and the best results in bold. It is
+   drawn in the theme's colours and, on narrow screens, scrolls inside its own box rather than widening the page. */
+.rs-table-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+.rs-table-scroll:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 4px; }
+.content table.rs-table {
   width: 100%;
-  height: auto;
-  margin: 0 auto;
-  background: #ffffff;
+  margin: 0;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  color: var(--text);
+  background: transparent;
+  border-top: 1.5px solid var(--text-heading);
+  border-bottom: 1.5px solid var(--text-heading);
+}
+.content table.rs-table th, .content table.rs-table td {
+  padding: 0.34em 0.5em;
+  border: 0;
+  text-align: center;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+.content table.rs-table .rs-sep { padding-left: 1.1em; }
+.content table.rs-table thead th { color: var(--text-heading); font-weight: 600; }
+.content table.rs-table thead th[scope="colgroup"] {
+  background-image: linear-gradient(var(--text-heading), var(--text-heading));
+  background-size: calc(100% - 1.1em) 1px;   /* the paper's \cmidrule under each dataset */
+  background-position: right 0.3em bottom 0;
+  background-repeat: no-repeat;
+}
+.content table.rs-table thead tr:last-child th, .content table.rs-table thead th[rowspan] {
+  border-bottom: 1px solid var(--text-heading);
+}
+.content table.rs-table th[scope="row"], .content table.rs-table thead th[rowspan] { text-align: left; }
+.content table.rs-table th[scope="row"] { color: var(--text-heading); font-weight: 400; }
+.content table.rs-table strong { color: var(--text-heading); font-weight: 700; }
+.rs-arrow { font-weight: 400; }
+@media screen and (max-width: 768px) {
+  .content table.rs-table { font-size: 0.78rem; }
+  .content table.rs-table th, .content table.rs-table td { padding: 0.34em 0.38em; }
+  .content table.rs-table .rs-sep { padding-left: 0.8em; }
 }
 
 .results-tables .result-table figcaption {
@@ -655,12 +696,6 @@ body {
   font-size: 0.9rem;
   font-style: normal;
   line-height: 1.45;
-}
-
-[data-theme="dark"] .results-tables .result-table img {
-  padding: 0.75rem;
-  border-radius: 8px;
-  box-sizing: border-box;
 }
 
 @media screen and (min-width: 769px) {

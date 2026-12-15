@@ -473,7 +473,7 @@
             <div class="container is-max-desktop results-tables-container">
                 <div class="content results-tables">
                     <figure class="result-table">
-                        <figcaption class="has-text-justified">
+                        <figcaption class="has-text-justified" id="main-results-caption">
                             TABLE&nbsp;II: <strong>Quantitative results on the RIDE-Splat Dataset, XLD [<a
                                 href="https://3d-aigc.github.io/XLD/" target="_blank"
                                 rel="noopener noreferrer" aria-label="XLD paper">4</a>], and Wayve [<a
@@ -484,13 +484,23 @@
                                 target="_blank" rel="noopener noreferrer" aria-label="DC-Gaussian project">2</a>] exhibits substantial underexposure and color shifts, we also report a <em>+ Oracle GT Color Correction</em> variant that applies the released color transform using each test target as reference.
                             This variant deliberately favors DC-Gaussian and is excluded from bolding. Even so, RIDE-Splat achieves the strongest overall results.
                         </figcaption>
-                        <picture>
-                            <source srcset="./static/images/main-results-table.webp?v=2026.12.05.1" type="image/webp">
-                            <img src="./static/images/main-results-table.png?v=2026.12.05.1"
-                                width="2915" height="530" decoding="async"
-                                alt="Quantitative comparison of 3DGS, DC-Gaussian, RobustSplat, and RIDE-Splat on the RIDE-Splat Dataset, XLD, and Wayve"
-                                loading="lazy">
-                        </picture>
+                        <!-- table:main_comparison -->
+<div class="rs-table-scroll" role="region" aria-labelledby="main-results-caption" tabindex="0">
+<table class="rs-table">
+<thead>
+<tr><th scope="col" rowspan="2">Method</th><th scope="colgroup" colspan="3" class="rs-sep">RIDE-Splat Dataset (Ours)</th><th scope="colgroup" colspan="3" class="rs-sep">XLD [4]</th><th scope="colgroup" colspan="3" class="rs-sep">Wayve [5]</th></tr>
+<tr><th scope="col" class="rs-sep">PSNR&nbsp;<span class="rs-arrow">&uarr;</span></th><th scope="col">SSIM&nbsp;<span class="rs-arrow">&uarr;</span></th><th scope="col">LPIPS&nbsp;<span class="rs-arrow">&darr;</span></th><th scope="col" class="rs-sep">PSNR&nbsp;<span class="rs-arrow">&uarr;</span></th><th scope="col">SSIM&nbsp;<span class="rs-arrow">&uarr;</span></th><th scope="col">LPIPS&nbsp;<span class="rs-arrow">&darr;</span></th><th scope="col" class="rs-sep">PSNR&nbsp;<span class="rs-arrow">&uarr;</span></th><th scope="col">SSIM&nbsp;<span class="rs-arrow">&uarr;</span></th><th scope="col">LPIPS&nbsp;<span class="rs-arrow">&darr;</span></th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">3DGS [1]</th><td class="rs-sep">17.37</td><td>0.7204</td><td>0.5445</td><td class="rs-sep">21.37</td><td>0.8824</td><td>0.4882</td><td class="rs-sep">20.14</td><td>0.7366</td><td>0.4426</td></tr>
+<tr><th scope="row">DC-Gaussian [2]</th><td class="rs-sep">14.47</td><td>0.6821</td><td>0.5549</td><td class="rs-sep">18.32</td><td>0.8436</td><td>0.5276</td><td class="rs-sep">20.07</td><td>0.7161</td><td>0.4694</td></tr>
+<tr class="is-variant"><th scope="row"><em>+ Oracle GT Color Correction</em></th><td class="rs-sep"><em>20.25</em></td><td><em>0.7442</em></td><td><em>0.5109</em></td><td class="rs-sep"><em>23.07</em></td><td><em>0.8894</em></td><td><em>0.4920</em></td><td class="rs-sep"><em>20.49</em></td><td><em>0.7155</em></td><td><em>0.4713</em></td></tr>
+<tr><th scope="row">RobustSplat [3]</th><td class="rs-sep">18.30</td><td>0.7317</td><td>0.5216</td><td class="rs-sep">21.64</td><td>0.8815</td><td>0.4891</td><td class="rs-sep">20.19</td><td>0.7364</td><td>0.4424</td></tr>
+<tr class="is-ours"><th scope="row"><strong>RIDE-Splat (Ours)</strong></th><td class="rs-sep"><strong>18.48</strong></td><td><strong>0.7428</strong></td><td><strong>0.4873</strong></td><td class="rs-sep"><strong>25.23</strong></td><td><strong>0.8980</strong></td><td><strong>0.4006</strong></td><td class="rs-sep"><strong>20.84</strong></td><td><strong>0.7422</strong></td><td><strong>0.4179</strong></td></tr>
+</tbody>
+</table>
+</div>
+                        <!-- /table:main_comparison -->
                     </figure>
                 </div>
             </div>

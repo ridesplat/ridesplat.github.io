@@ -10,8 +10,5 @@
     <image:image>
       <image:loc>https://ridesplat.github.io/static/images/method-pipeline.png</image:loc>
     </image:image>
-    <image:image>
-      <image:loc>https://ridesplat.github.io/static/images/main-results-table.png</image:loc>
-    </image:image>
   </url>
 </urlset>
