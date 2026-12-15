@@ -683,6 +683,8 @@ body {
 .content table.rs-table th[scope="row"] { color: var(--text-heading); font-weight: 400; }
 .content table.rs-table strong { color: var(--text-heading); font-weight: 700; }
 .rs-arrow { font-weight: 400; }
+/* reference numbers link to the cited work's page: link colour at the text's own size and weight */
+.content table.rs-table a.rs-cite { color: var(--link); font-size: inherit; font-weight: inherit; }
 @media screen and (max-width: 768px) {
   .content table.rs-table { font-size: 0.78rem; }
   .content table.rs-table th, .content table.rs-table td { padding: 0.34em 0.38em; }

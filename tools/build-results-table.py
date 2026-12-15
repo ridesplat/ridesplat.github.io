@@ -18,36 +18,47 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # the reference numbers Table II prints, in the paper's bibliography order
 CITES = {"3dgs": 1, "dcgaussian": 2, "robustsplat": 3, "xld": 4, "wayve": 5}
-# each cited method's name links to its project page (the one its paper gives), opening in a new tab
+# each reference number links to the cited work's project page (the one its paper gives, or the one the
+# caption already links), opening in a new tab; the name before it stays plain text
 URLS = {"3dgs": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/",
         "dcgaussian": "https://linhanwang.github.io/dcgaussian/",
-        "robustsplat": "https://fcyycf.github.io/RobustSplat/"}
+        "robustsplat": "https://fcyycf.github.io/RobustSplat/",
+        "xld": "https://3d-aigc.github.io/XLD/",
+        "wayve": "https://wayve.ai/labs/wayvescenes101/"}
 UP, DOWN = '<span class="rs-arrow">&uarr;</span>', '<span class="rs-arrow">&darr;</span>'
 METRICS = (f'<th scope="col" class="rs-sep">PSNR&nbsp;{UP}</th><th scope="col">SSIM&nbsp;{UP}</th>'
            f'<th scope="col">LPIPS&nbsp;{DOWN}</th>')
-HEADER = ('<tr><th scope="col" rowspan="2">Method</th>'
-          '<th scope="colgroup" colspan="3" class="rs-sep">RIDE-Splat Dataset (Ours)</th>'
-          '<th scope="colgroup" colspan="3" class="rs-sep">XLD [4]</th>'
-          '<th scope="colgroup" colspan="3" class="rs-sep">Wayve [5]</th></tr>\n'
-          f'<tr>{METRICS}{METRICS}{METRICS}</tr>')
+
+
+def cite(keys):
+    """\\cite{a,b} -> [N, M], each number a link to its work's page; fails on a key with no number or URL."""
+    links = []
+    for k in (k.strip() for k in keys.split(",")):
+        if k not in CITES or k not in URLS:
+            raise SystemExit(f"cited key {k!r} has no reference number or URL in build-results-table.py")
+        links.append(f'<a class="rs-cite" href="{URLS[k]}" target="_blank" rel="noopener noreferrer">{CITES[k]}</a>')
+    return "[" + ", ".join(links) + "]"
 
 
 def cell(s):
-    s = re.sub(r"\s*~?\\cite\{([^}]*)\}", lambda m: f" [{CITES[m.group(1).strip()]}]", s.strip())
+    s = re.sub(r"\s*~?\\cite\{([^}]*)\}", lambda m: " " + cite(m.group(1)), s.strip())
     s = re.sub(r"\\textbf\{([^{}]*)\}", r"<strong>\1</strong>", s)
     s = re.sub(r"\\textit\{([^{}]*)\}", r"<em>\1</em>", s)
     assert "\\" not in s and "$" not in s, s
     return s
 
 
+XLD, WAYVE = cell(r"XLD~\cite{xld}"), cell(r"Wayve~\cite{wayve}")
+HEADER = ('<tr><th scope="col" rowspan="2">Method</th>'
+          '<th scope="colgroup" colspan="3" class="rs-sep">RIDE-Splat Dataset (Ours)</th>'
+          f'<th scope="colgroup" colspan="3" class="rs-sep">{XLD}</th>'
+          f'<th scope="colgroup" colspan="3" class="rs-sep">{WAYVE}</th></tr>\n'
+          f'<tr>{METRICS}{METRICS}{METRICS}</tr>')
+
+
 def method(s):
-    """The row header: a cited method's name links to its project page; the reference number follows it."""
-    m = re.fullmatch(r"(.*?)\s*~?\\cite\{([^}]*)\}", s.strip())
-    if not m:
-        return cell(s)
-    key = m.group(2).strip()
-    return (f'<a href="{URLS[key]}" target="_blank" rel="noopener noreferrer">{cell(m.group(1))}</a>'
-            f' [{CITES[key]}]')
+    """The row header: the method's name as plain text, then its linked reference number."""
+    return cell(s)
 
 
 def build(paper):
