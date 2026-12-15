@@ -26,8 +26,9 @@ canonical source; `tools/build-icons.sh` regenerates the PNG and ICO fallbacks.
 **Libraries.** [Bulma](https://bulma.io/) (MIT), purged to the rules this page uses;
 [Font Awesome](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/)
 (SIL OFL 1.1), subset to the glyphs in use; [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans)
-(SIL OFL 1.1), self-hosted; and [PDF.js](https://mozilla.github.io/pdf.js/) (Apache 2.0), loaded
-from a CDN on demand.
+(SIL OFL 1.1), self-hosted; and [PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174 (Apache 2.0),
+vendored unmodified in `static/vendor/pdfjs/` with its licence (byte-identical to the cdnjs files it
+replaces) and loaded only when a site-hosted PDF opens.
 
 **Licence.** The Nerfies template is released under
 [CC BY-SA 4.0](http://creativecommons.org/licenses/by-sa/4.0/), so this site is offered under the
@@ -117,7 +118,7 @@ terms along.
 │   │   ├── slideshow.css         # responsive peeking carousels
 │   │   └── theme.css             # colour tokens and both themes
 │   ├── js/
-│   │   ├── pdf-modal.js          # focus-trapped PDF overlay, PDF.js on demand
+│   │   ├── pdf-modal.js          # focus-trapped PDF overlay, vendored PDF.js on demand
 │   │   ├── script.js             # BibTeX copy button
 │   │   ├── slideshow.js          # cyclic carousel and playback handling
 │   │   ├── theme-switcher.js     # persisted light/dark choice
@@ -126,6 +127,7 @@ terms along.
 │   ├── webfonts/                 # subset icon fonts + Noto Sans
 │   ├── images/                   # figures, social card and favicons
 │   ├── videos/                   # web-delivery AV1/H.264 encodes + posters
+│   ├── vendor/pdfjs/             # PDF.js 3.11.174 (pdf.min.js, pdf.worker.min.js, LICENSE)
 ├── tools/
 │   ├── build-comparison-media.sh # pack masters and encode delivery media
 │   ├── build-icons.sh            # regenerate favicon/touch-icon assets
