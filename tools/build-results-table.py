@@ -3,8 +3,9 @@
 
 Each body row is converted cell by cell: \\textbf stays bold, \\textit stays italic (the oracle-corrected
 DC-Gaussian row), and each \\cite becomes the bracketed reference number the paper prints, in the order
-of the paper's bibliography. The header rows are written here, so a change to the paper's columns shows
-up as a column-count error rather than silently. The result replaces the text between
+of the paper's bibliography; a cited method's name also links to its project page. The header rows
+are written here, so a change to the paper's columns shows up as a column-count error rather than
+silently. The result replaces the text between
 <!-- table:main_comparison --> and <!-- /table:main_comparison --> in index.html.
 
 Usage: python3 tools/build-results-table.py /path/to/paper-source [--check]
@@ -17,6 +18,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 # the reference numbers Table II prints, in the paper's bibliography order
 CITES = {"3dgs": 1, "dcgaussian": 2, "robustsplat": 3, "xld": 4, "wayve": 5}
+# each cited method's name links to its project page (the one its paper gives), opening in a new tab
+URLS = {"3dgs": "https://repo-sam.inria.fr/fungraph/3d-gaussian-splatting/",
+        "dcgaussian": "https://linhanwang.github.io/dcgaussian/",
+        "robustsplat": "https://fcyycf.github.io/RobustSplat/"}
 UP, DOWN = '<span class="rs-arrow">&uarr;</span>', '<span class="rs-arrow">&darr;</span>'
 METRICS = (f'<th scope="col" class="rs-sep">PSNR&nbsp;{UP}</th><th scope="col">SSIM&nbsp;{UP}</th>'
            f'<th scope="col">LPIPS&nbsp;{DOWN}</th>')
@@ -35,6 +40,16 @@ def cell(s):
     return s
 
 
+def method(s):
+    """The row header: a cited method's name links to its project page; the reference number follows it."""
+    m = re.fullmatch(r"(.*?)\s*~?\\cite\{([^}]*)\}", s.strip())
+    if not m:
+        return cell(s)
+    key = m.group(2).strip()
+    return (f'<a href="{URLS[key]}" target="_blank" rel="noopener noreferrer">{cell(m.group(1))}</a>'
+            f' [{CITES[key]}]')
+
+
 def build(paper):
     tex = (Path(paper) / "tables/main_comparison.tex").read_text()
     body = tex.split("\\midrule", 1)[1].split("\\bottomrule", 1)[0]
@@ -42,7 +57,8 @@ def build(paper):
     for r in re.split(r"\\\\\s*\n", body):
         if not r.strip():
             continue
-        cells = [cell(c) for c in r.split("&")]
+        raw = r.split("&")
+        cells = [method(raw[0])] + [cell(c) for c in raw[1:]]
         assert len(cells) == 10, cells
         cls = ' class="is-ours"' if "(Ours)" in cells[0] else ' class="is-variant"' if cells[0].startswith("<em>") else ""
         sep = ' class="rs-sep"'   # each dataset's columns open with a rule
