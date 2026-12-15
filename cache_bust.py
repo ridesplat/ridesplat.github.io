@@ -26,8 +26,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-# Extensions worth versioning. woff2 is included because we self-host the Noto
-# Sans and icon-font subsets: a preload in the HTML and the url() in our own
+# Extensions worth versioning. woff2 is included because we self-host Inter
+# and the icon-font subsets: a preload in the HTML and the url() in our own
 # stylesheet must carry the same version or they are two different URLs and the
 # preload is wasted. Vendored bundles are left untouched.
 ASSET_EXTS = [
@@ -52,7 +52,7 @@ HTML_ATTR_RE = re.compile(
 # by a width or density descriptor.
 HTML_SRCSET_RE = re.compile(r'srcset="(?P<value>[^"]+)"')
 
-# url("../webfonts/noto-sans-latin.woff2") in our own CSS. Quotes are optional
+# url("../webfonts/inter-latin.woff2") in our own CSS. Quotes are optional
 # per the spec.
 CSS_URL_RE = re.compile(
     r'url\((?P<q>["\']?)(?P<url>[^"\')]+?\.(?:' + _EXT_ALT + r'))'

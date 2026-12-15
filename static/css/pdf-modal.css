@@ -36,7 +36,7 @@
   color: var(--text-heading);
   flex-shrink: 0;
   position: relative;
-  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-family: var(--font-sans);
 }
 
 .pdf-toolbar-left {
@@ -70,7 +70,7 @@
 }
 
 .pdf-title {
-  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 15px;
   font-weight: 600;
   white-space: nowrap;
@@ -96,7 +96,7 @@
   border: 1px solid var(--border);
   background: var(--bg-code);
   color: var(--text-quiet);
-  font-family: 'Google Sans', 'Noto Sans', sans-serif;
+  font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;

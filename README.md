@@ -25,8 +25,8 @@ canonical source; `tools/build-icons.sh` regenerates the PNG and ICO fallbacks.
 
 **Libraries.** [Bulma](https://bulma.io/) (MIT), purged to the rules this page uses;
 [Font Awesome](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/)
-(SIL OFL 1.1), subset to the glyphs in use; [Noto Sans](https://fonts.google.com/noto/specimen/Noto+Sans)
-(SIL OFL 1.1), self-hosted; and [PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174 (Apache 2.0),
+(SIL OFL 1.1), subset to the glyphs in use; [Inter](https://github.com/rsms/inter)
+(SIL OFL 1.1), self-hosted as one variable file for all text; and [PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174 (Apache 2.0),
 vendored unmodified in `static/vendor/pdfjs/` with its licence (byte-identical to the cdnjs files it
 replaces) and loaded only when a site-hosted PDF opens.
 
@@ -54,7 +54,8 @@ terms along.
   visible benefit.
 - **Purged Bulma.** Only the rules this page uses are shipped — about 12 KB of the framework's
   roughly 200 KB. jQuery, bulma-carousel and the full Font Awesome bundle are absent.
-- **Self-hosted, subset fonts.** Noto Sans is served from this repository. Font Awesome and
+- **Self-hosted, subset fonts.** Inter is served from this repository as one preloaded variable
+  file, with an Arial fallback carrying Inter's metrics so the swap barely moves the layout. Font Awesome and
   Academicons contain only the glyphs present on the page; `tools/build-webfonts.sh` rebuilds and
   validates those subsets.
 - **Native results table.** Table II is an HTML table built from the paper's LaTeX by
@@ -114,8 +115,8 @@ terms along.
 │   │   ├── bulma.min.css         # purged to this page's rules
 │   │   ├── icons.css             # @font-face + the glyphs in use
 │   │   ├── index.css             # page-specific layout
+│   │   ├── inter.css             # self-hosted typeface (Inter, SIL OFL 1.1)
 │   │   ├── interactions.css      # hover and focus polish
-│   │   ├── noto-sans.css         # self-hosted body typeface
 │   │   ├── pdf-modal.css         # in-page PDF overlay
 │   │   ├── rhythm.css            # responsive spacing and footer layout
 │   │   ├── slideshow.css         # responsive peeking carousels
@@ -127,7 +128,7 @@ terms along.
 │   │   ├── theme-switcher.js     # persisted light/dark choice
 │   │   ├── spotlight.js          # presenting mode: dim all but the section under the pointer
 │   │   └── video_comparison.js   # packed four-way canvas viewer
-│   ├── webfonts/                 # subset icon fonts + Noto Sans
+│   ├── webfonts/                 # subset icon fonts + Inter
 │   ├── images/                   # figures, social card and favicons
 │   ├── videos/                   # web-delivery AV1/H.264 encodes + posters
 │   ├── vendor/pdfjs/             # PDF.js 3.11.174 (pdf.min.js, pdf.worker.min.js, LICENSE)

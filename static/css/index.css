@@ -4,34 +4,10 @@
  * icons.css; the results carousel from slideshow.css; and the PDF viewer from
  * pdf-modal.css. This file holds only what is particular to this page: the
  * teaser comparison slider, the before/after image sliders, and the hero text.
- *
- * Headings fall back to the self-hosted Noto Sans while Google Sans loads
- * asynchronously, so the async swap is a font change rather than invisible text.
  */
 
 body {
-  font-family: 'Noto Sans', sans-serif;
-}
-
-/* ---- Reducing the heading reflow ----
- *
- * Google Sans is proprietary, so it cannot be self-hosted and has to arrive from
- * Google's CDN after first paint. Headings therefore render once in the fallback
- * and again in Google Sans, and because the two have different metrics the title
- * re-wrapped — "Pruning" jumped up a line as it swapped.
- *
- * This is a metrics-matched fallback: Noto Sans is ~4% wider per character than
- * Google Sans at the same size, so nudging it down closes most of the gap and the
- * swap becomes a change of shape rather than a change of layout. Google Sans
- * itself is unaffected; this face is only ever used while it is in flight.
- */
-@font-face {
-  font-family: 'Google Sans Fallback';
-  src: local('Noto Sans'), local('Helvetica Neue'), local('Arial');
-  size-adjust: 96%;
-  ascent-override: 95%;
-  descent-override: 24%;
-  line-gap-override: 0%;
+  font-family: var(--font-sans);
 }
 
 /* Keeps a phrase from being split across lines — but only where the phrase can
@@ -135,18 +111,23 @@ body {
 }
 
 .hero-teaser {
-  font-family: 'Google Sans', 'Google Sans Fallback', 'Noto Sans', sans-serif;
+  font-family: var(--font-sans);
 }
 
 .publication-title {
   color: var(--text-heading);
   margin-top: -20px;
-  font-family: 'Google Sans', 'Google Sans Fallback', 'Noto Sans', sans-serif;
+  font-family: var(--font-sans);
 }
 
 .publication-authors {
   color: var(--text-heading);
-  font-family: 'Google Sans', 'Google Sans Fallback', 'Noto Sans', sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Inter is a little wider than Google Sans: on phones the six names keep their two lines. */
+@media screen and (max-width: 480px) {
+  .publication-authors { letter-spacing: -0.02em; }
 }
 
 /* Author names are link-coloured; the affiliation line beneath them is not. Both live
